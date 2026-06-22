@@ -39,11 +39,13 @@
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
+    -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+    -webkit-touch-callout:none;
   }
   a{color:inherit;text-decoration:none}
   ::selection{background:var(--text);color:#070709}
   :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
-
+ 
   .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:22px}
   .display{font-family:'Unbounded','Cairo',sans-serif}
   .grad{background:var(--spectrum);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -53,7 +55,7 @@
     color:var(--muted);
   }
   .eyebrow::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--accent)}
-
+ 
   /* ---------- NAV ---------- */
   header.nav{
     position:sticky;top:0;z-index:50;
@@ -85,7 +87,7 @@
   .hamb{display:none;background:transparent;border:1px solid var(--line);border-radius:11px;width:42px;height:42px;cursor:pointer;color:var(--text)}
   .hamb svg{width:20px;height:20px}
   .mobile-menu{display:none}
-
+ 
   /* ---------- HERO ---------- */
   .hero{position:relative;min-height:calc(100svh - var(--nav-h));display:flex;align-items:center;overflow:hidden}
   #nova{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -117,19 +119,19 @@
   html[dir="rtl"] .btn .arrow{transform:scaleX(-1)}
   .btn:hover .arrow{transform:translateX(4px)}
   html[dir="rtl"] .btn:hover .arrow{transform:scaleX(-1) translateX(4px)}
-
+ 
   /* ---------- SECTION SHELL ---------- */
   section{scroll-margin-top:calc(var(--nav-h) + 12px)}
   .sec{padding-block:clamp(72px,11vw,128px)}
   .sec-head{max-width:60ch;margin-bottom:54px}
   .sec-head h2{font-weight:800;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.1;margin-top:16px;letter-spacing:-.01em}
-
+ 
   /* ---------- ABOUT ---------- */
   .about{position:relative;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(20,14,46,.5),transparent 60%)}
   .about p.lead{font-size:clamp(1.05rem,1.8vw,1.3rem);color:#cfcae8;max-width:62ch}
   .tags{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}
   .tag{padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted);background:rgba(255,255,255,.02)}
-
+ 
   /* ---------- SERVICES ---------- */
   .grid-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .card{
@@ -147,7 +149,7 @@
   .ic svg{width:26px;height:26px}
   .card h3{font-size:1.22rem;font-weight:800;margin-bottom:9px}
   .card p{color:var(--muted);font-size:.98rem}
-
+ 
   /* ---------- MARQUEE ---------- */
   .marquee{border-block:1px solid var(--line);padding-block:26px;overflow:hidden;background:rgba(255,255,255,.015)}
   .mq-label{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:20px;font-weight:700}
@@ -157,9 +159,9 @@
   @keyframes scroll-x{to{transform:translateX(calc(-50% - 7px))}}
   html[dir="rtl"] .mq-track{animation-name:scroll-x-rtl}
   @keyframes scroll-x-rtl{to{transform:translateX(calc(50% + 7px))}}
-
+ 
   /* ---------- WORK ---------- */
-  .grid-work{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid-work{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
   .work-card{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel);transition:transform .25s,border-color .25s}
   .work-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.22)}
   .work-cover{height:172px;position:relative;display:grid;place-items:center}
@@ -170,7 +172,11 @@
   .wc1{background:linear-gradient(135deg,#1c1d22,#0c0d11)}
   .wc2{background:linear-gradient(135deg,#212228,#101116)}
   .wc3{background:linear-gradient(135deg,#191a1f,#0a0b0e)}
-
+  .work-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .work-stack span{font-size:.74rem;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.025)}
+  .wbadge{position:absolute;top:14px;inset-inline-end:14px;display:inline-flex;align-items:center;gap:7px;font-size:.72rem;font-weight:700;color:#cfe8d8;background:rgba(60,220,130,.12);border:1px solid rgba(60,220,130,.32);border-radius:999px;padding:5px 11px}
+  .wbadge .dot{width:7px;height:7px;border-radius:50%;background:#3CDC82;box-shadow:0 0 8px #3CDC82}
+ 
   /* ---------- CONTACT ---------- */
   .contact{border-top:1px solid var(--line);background:radial-gradient(80% 120% at 50% 0%, rgba(255,255,255,.05), transparent 60%)}
   .contact .sub{color:var(--muted);font-size:clamp(1rem,1.7vw,1.18rem);max-width:50ch;margin-top:14px}
@@ -180,7 +186,7 @@
   .cc .ic{margin-bottom:16px}
   .cc .lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
   .cc .val{font-weight:700;font-size:1.06rem;margin-top:6px;word-break:break-word}
-
+ 
   /* ---------- FOOTER ---------- */
   footer{border-top:1px solid var(--line);padding-block:44px}
   .foot{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
@@ -188,11 +194,11 @@
   .foot .fnote{color:var(--muted);font-size:.9rem}
   .foot a.top{color:var(--muted);font-weight:700;font-size:.9rem;border:1px solid var(--line);padding:9px 16px;border-radius:999px;transition:.2s}
   .foot a.top:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
-
+ 
   /* ---------- REVEAL ---------- */
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
-
+ 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:920px){
     .grid-svc,.grid-work,.contact-grid{grid-template-columns:repeat(2,1fr)}
@@ -224,7 +230,7 @@
 </style>
 </head>
 <body>
-
+ 
 <!-- NAV -->
 <header class="nav">
   <div class="wrap nav-inner">
@@ -260,9 +266,9 @@
     <a href="#contact" class="cta-pill" data-ar="ابدأ مشروعك" data-en="Start a project">ابدأ مشروعك</a>
   </div>
 </header>
-
+ 
 <span id="top"></span>
-
+ 
 <!-- HERO -->
 <section class="hero">
   <canvas id="nova" aria-hidden="true"></canvas>
@@ -279,7 +285,7 @@
     </div>
   </div>
 </section>
-
+ 
 <!-- ABOUT -->
 <section class="sec about" id="about">
   <div class="wrap">
@@ -297,7 +303,7 @@
     </div>
   </div>
 </section>
-
+ 
 <!-- SERVICES -->
 <section class="sec" id="services">
   <div class="wrap">
@@ -339,7 +345,7 @@
     </div>
   </div>
 </section>
-
+ 
 <!-- TECH MARQUEE -->
 <div class="marquee" aria-hidden="true">
   <div class="mq-label" data-ar="التقنيات اللي منشتغل فيها" data-en="The stack we build with">التقنيات اللي منشتغل فيها</div>
@@ -347,7 +353,7 @@
     <!-- filled by JS (duplicated for seamless loop) -->
   </div>
 </div>
-
+ 
 <!-- WORK -->
 <section class="sec" id="work">
   <div class="wrap">
@@ -357,30 +363,35 @@
     </div>
     <div class="grid-work">
       <article class="work-card reveal">
-        <div class="work-cover wc1"><span class="glyph">01</span></div>
+        <div class="work-cover wc1">
+          <span class="glyph">01</span>
+          <span class="wbadge"><span class="dot"></span><span data-ar="قيد الإطلاق" data-en="Coming soon">قيد الإطلاق</span></span>
+        </div>
         <div class="work-body">
-          <h3 data-ar="منصّة تجارة تجزئة متعددة الأقسام" data-en="Multi-section retail platform">منصّة تجارة تجزئة متعددة الأقسام</h3>
-          <p data-ar="متجر رقمي + لوحة إدارة + خصم مخزون فوري عبر API." data-en="Digital storefront, admin panel, and live inventory sync over an API.">متجر رقمي + لوحة إدارة + خصم مخزون فوري عبر API.</p>
+          <h3 data-ar="بص بترول" data-en="Boss Petrol">بص بترول</h3>
+          <p data-ar="متجر تجزئة رقمي بثلاثة أقسام (طباعة ثلاثية الأبعاد، سوبر ماركت، سيارات): تطبيق أندرويد للعملاء، لوحة إدارة ويب، وسيرفر — تصفّح وسلّة وطلبات وبحث، وإدارة كاملة للطلبات." data-en="A three-section retail store (3D printing, supermarket, automotive): a customer Android app, a web admin panel, and a backend — browsing, cart, orders, search, and full order management.">متجر تجزئة رقمي بثلاثة أقسام (طباعة ثلاثية الأبعاد، سوبر ماركت، سيارات): تطبيق أندرويد للعملاء، لوحة إدارة ويب، وسيرفر — تصفّح وسلّة وطلبات وبحث، وإدارة كاملة للطلبات.</p>
+          <div class="work-stack">
+            <span>Kotlin</span><span>Jetpack Compose</span><span>Laravel</span><span>PostgreSQL</span>
+          </div>
         </div>
       </article>
       <article class="work-card reveal">
-        <div class="work-cover wc2"><span class="glyph">02</span></div>
-        <div class="work-body">
-          <h3 data-ar="تطبيق تسوّق أندرويد أصلي" data-en="Native Android shopping app">تطبيق تسوّق أندرويد أصلي</h3>
-          <p data-ar="سلّة وطلبات وتتبّع وخرائط، بتجربة عربية كاملة." data-en="Cart, orders, tracking, and maps with a full Arabic experience.">سلّة وطلبات وتتبّع وخرائط، بتجربة عربية كاملة.</p>
+        <div class="work-cover wc2">
+          <span class="glyph">02</span>
+          <span class="wbadge"><span class="dot"></span><span data-ar="قيد الإطلاق" data-en="Coming soon">قيد الإطلاق</span></span>
         </div>
-      </article>
-      <article class="work-card reveal">
-        <div class="work-cover wc3"><span class="glyph">03</span></div>
         <div class="work-body">
-          <h3 data-ar="لوحة عمليات للموظفين" data-en="Staff operations dashboard">لوحة عمليات للموظفين</h3>
-          <p data-ar="إدارة الطلبات والتوصيل والعملاء في واجهة واحدة." data-en="Orders, delivery, and customers managed in a single interface.">إدارة الطلبات والتوصيل والعملاء في واجهة واحدة.</p>
+          <h3 data-ar="كنعان — دليل الأرض والماشية" data-en="Kanaan — Land &amp; livestock guide">كنعان — دليل الأرض والماشية</h3>
+          <p data-ar="مرشد زراعي للمزارع الفلسطيني. معرفة تشتغل بدون إنترنت (محاصيل، أشجار، ثروة حيوانية)، مع استشارة مهندس، وحاسبة فترة أمان للمبيدات، وتذكيرات." data-en="An agricultural guide for Palestinian farmers. Offline knowledge (crops, trees, livestock), plus engineer consultations, a pesticide safety-interval calculator, and reminders.">مرشد زراعي للمزارع الفلسطيني. معرفة تشتغل بدون إنترنت (محاصيل، أشجار، ثروة حيوانية)، مع استشارة مهندس، وحاسبة فترة أمان للمبيدات، وتذكيرات.</p>
+          <div class="work-stack">
+            <span>Kotlin</span><span>Jetpack Compose</span><span>Firebase</span>
+          </div>
         </div>
       </article>
     </div>
   </div>
 </section>
-
+ 
 <!-- CONTACT -->
 <section class="sec contact" id="contact">
   <div class="wrap">
@@ -409,7 +420,7 @@
     <a href="mailto:" class="btn btn-primary reveal"><span data-ar="راسلنا الآن" data-en="Email us now">راسلنا الآن</span><span class="arrow">→</span></a>
   </div>
 </section>
-
+ 
 <!-- FOOTER -->
 <footer>
   <div class="wrap foot">
@@ -421,11 +432,11 @@
     <a href="#top" class="top" data-ar="↑ للأعلى" data-en="↑ Back to top">↑ للأعلى</a>
   </div>
 </footer>
-
+ 
 <script>
 (function(){
   "use strict";
-
+ 
   /* ---------- i18n ---------- */
   var nodes = document.querySelectorAll('[data-ar]');
   function setLang(lang){
@@ -446,7 +457,7 @@
   var enBtn = document.getElementById('lang-en');
   arBtn.addEventListener('click', function(){ setLang('ar'); });
   enBtn.addEventListener('click', function(){ setLang('en'); });
-
+ 
   /* ---------- mobile menu ---------- */
   var hamb = document.getElementById('hamb');
   var menu = document.getElementById('mobile-menu');
@@ -457,7 +468,7 @@
   menu.querySelectorAll('a').forEach(function(a){
     a.addEventListener('click', function(){ menu.classList.remove('open'); hamb.setAttribute('aria-expanded','false'); });
   });
-
+ 
   /* ---------- tech marquee ---------- */
   var tech = ['Laravel','PHP','Kotlin','Jetpack Compose','React','PostgreSQL','Firebase','Sanctum','REST APIs','Vite','Tailwind','Android'];
   var mq = document.getElementById('mq');
@@ -468,7 +479,7 @@
     s.textContent = t;
     mq.appendChild(s);
   });
-
+ 
   /* ---------- reveal on scroll ---------- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window){
@@ -481,7 +492,7 @@
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
-
+ 
   /* ---------- NOVA MATRIX — hex grid (signature) ---------- */
   var canvas = document.getElementById('nova');
   var ctx = canvas.getContext('2d');
@@ -541,7 +552,7 @@
     spawn(x, y, (x/Math.max(1,W)), 1.15);
   }
   hero.addEventListener('pointerdown', burst);
-
+ 
   var last=0, hueCycle=0;
   function draw(staticMode){
     ctx.clearRect(0,0,W,H);
@@ -601,7 +612,12 @@
     rt=setTimeout(function(){ resize(); if(reduce) draw(true); }, 150);
   });
   start();
-
+ 
+  /* ---------- deter copy / selection ---------- */
+  ['contextmenu','copy','cut','dragstart','selectstart'].forEach(function(ev){
+    document.addEventListener(ev, function(e){ e.preventDefault(); });
+  });
+ 
   // init language
   setLang('en');
 })();
