@@ -1,0 +1,5 @@
+# GitHub Pages builds this repo with Jekyll. The pages have no front matter, so Jekyll copies them as-is;
+# this file only keeps working files out of the published site. The repo itself is public on GitHub.
+exclude:
+  - design
+  - CLAUDE.md
