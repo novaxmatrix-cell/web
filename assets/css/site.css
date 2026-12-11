@@ -147,6 +147,30 @@ a.bcard:hover .go svg.i{transform:translateX(3px)}
 .iris.soon .badge{margin-bottom:8px}
 .iris.soon .txt{flex-basis:420px}
 [dir="rtl"] .iris.soon h3{direction:rtl}
+[dir="rtl"] .iris h3.rtl{direction:rtl}
+/* a product with no logo of its own: the icon tile in place of the image */
+.iris .ic{margin:0;flex:none}
+
+/* Product page (AWJ Dokkan): a hero with a screenshot, feature cards, then the contact card. Same shapes as dataxmatrix.com */
+.p-hero{padding:56px 0 64px;background:linear-gradient(180deg,var(--s) 0%,var(--bg) 100%)}
+.p-hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 48px;align-items:center}
+.p-hero .kicker{font-size:var(--fs-sm);margin-bottom:14px}
+.p-hero h1{font-size:clamp(1.875rem,1.3rem + 2.2vw,2.875rem);line-height:1.35;margin-bottom:18px;text-wrap:balance}
+html[lang="en"] .p-hero h1{line-height:1.12;letter-spacing:-.025em}
+.p-hero .lead{font-size:var(--fs-lg);color:var(--m);max-width:34em;margin-bottom:28px}
+html[lang="en"] .p-hero .lead{line-height:1.6}
+.frame{background:var(--s);border:1px solid var(--b);border-radius:var(--r-xl);padding:8px;box-shadow:var(--sh-lg)}
+.frame img{display:block;width:100%;height:auto;border-radius:calc(var(--r-xl) - 8px)}
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feats + .frame{margin-top:32px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:var(--r-lg);padding:24px;color:var(--t);box-shadow:var(--sh-sm)}
+.card .ic{width:48px;height:48px;border-radius:var(--r);font-size:22px;margin-bottom:16px}
+.card h3{font-size:var(--fs-h3);margin-bottom:6px;line-height:1.6}
+.card p{font-size:var(--fs-sm);color:var(--m)}
+.p-end{padding-top:0}
+.p-end .iris{margin-top:0}
+.p-end .iris.soon{margin-top:16px}
+.iris h2{font-size:var(--fs-lg);line-height:1.5}
 
 /* Footer */
 footer{background:var(--foot-bg);color:var(--foot-t);padding:48px 0 0;font-size:var(--fs-sm)}
@@ -182,8 +206,19 @@ html[lang="en"] .l:lang(ar),html[lang="ar"] .l:lang(en){display:none}
  a.bcard:hover{transform:translateY(-3px)}
 }
 
+@media (max-width:960px){
+ .p-hero .wrap{grid-template-columns:1fr}
+ .feats{grid-template-columns:1fr 1fr}
+}
 @media (max-width:720px){
  section{padding:56px 0}
+ .p-hero{padding:28px 0 48px}
+ .p-hero .wrap{gap:28px}
+ .p-hero .cta .btn{flex:1 1 100%}
+ .feats{grid-template-columns:1fr}
+ .frame{padding:5px;border-radius:var(--r-lg)}
+ .frame img{border-radius:calc(var(--r-lg) - 5px)}
+ .p-end{padding-top:0}
  .h-hero{padding:56px 0 40px}
  .mark{width:104px;height:104px;margin-bottom:28px}
  .brands{grid-template-columns:1fr;gap:16px}
