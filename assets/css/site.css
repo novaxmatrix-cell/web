@@ -109,7 +109,7 @@ html[lang="en"] .h-head h2{line-height:1.15;letter-spacing:-.02em}
 .kicker{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--p);margin-bottom:6px}
 .h-hero + section{padding-top:24px}
 
-/* Home products: groups of two equal cards (badge, name, one line, buttons at the bottom), then the Lab strip */
+/* Home products: two columns (schools, shops), each a heading and two cards (badge, name, text, buttons at the bottom); the cards of a row share one height. Then the Lab strip. One column on phones */
 .pgroup + .pgroup{margin-top:48px}
 .ghead{margin-bottom:18px}
 .ghead h3{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:var(--fs-lg);line-height:1.4}
@@ -118,7 +118,12 @@ html[lang="en"] .h-head h2{line-height:1.15;letter-spacing:-.02em}
 .ghead a:hover{color:var(--p)}
 .ghead svg{width:20px;height:20px;flex:none}
 .ghead p{color:var(--m);font-size:var(--fs-sm)}
-.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pgrid{display:grid;gap:24px}
+@media (min-width:721px){
+ .pcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:24px}
+ .pcols .pgroup,.pcols .pgrid{display:contents}
+ .pcols .ghead{margin-bottom:-6px}
+}
 .pcard{display:flex;flex-direction:column;align-items:flex-start;min-height:300px;background:var(--s);border:1px solid var(--b);border-radius:var(--r-xl);padding:28px;box-shadow:var(--sh-sm)}
 .pcard .badge{margin:0 0 16px}
 .pcard h4{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);font-weight:700;line-height:1.3;margin-bottom:8px}
@@ -223,7 +228,7 @@ html[lang="en"] .l:lang(ar),html[lang="ar"] .l:lang(en){display:none}
  .h-hero{padding:56px 0 40px}
  .mark{width:104px;height:104px;margin-bottom:28px}
  .pgroup + .pgroup{margin-top:36px}
- .pgrid{grid-template-columns:1fr;gap:16px}
+ .pgrid{gap:16px}
  .pcard{min-height:0;padding:22px 20px}
  .pcard .cta .btn,.strip .cta .btn{flex:1 1 100%}
  .strip{margin-top:36px;padding-top:22px}
